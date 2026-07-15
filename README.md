@@ -1,0 +1,4 @@
+Flowly is a backend transaction processing system with a live dashboard, built to mirror how real fintech systems work internally.
+You submit a transfer between two accounts. The system checks if it's a duplicate (idempotency), locks the relevant rows so two requests can't race each other, validates the balance, writes a permanent double-entry ledger record, then runs fraud/anomaly scoring. A React dashboard shows your transaction feed, flagged items, balances, and spending trends in real time.
+Long term it models your actual personal finances — your checking account moves money into category buckets (Groceries, Rent, Subscriptions) either manually or via CSV import from your real bank statement. The "fraud rules" become budget anomaly alerts: "you spent 2x your dining average this week."
+Tech: Java + Spring Boot, PostgreSQL, Kafka (Phase 2), React, Docker, deployed on AWS with CI/CD via GitHub Actions.
